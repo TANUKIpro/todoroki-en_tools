@@ -122,7 +122,6 @@ function addCrop() {
         // 重複チェック
         if (!crops.includes(cropName)) {
             crops.push(cropName);
-            crops.sort(); // アルファベット順にソート
             DataManager.setCrops(Calendar.currentMonth, crops);
             input.value = '';
             openCropModal(); // リストを更新

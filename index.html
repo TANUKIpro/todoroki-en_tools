@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>農業売上管理システム</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>農業売上管理システム</h1>
+            <div class="year-selector">
+                <label for="year">年度:</label>
+                <input type="number" id="year" value="2024" min="2000" max="2100">
+            </div>
+        </header>
+
+        <nav class="controls">
+            <button id="btn-prev-month" class="btn">前月</button>
+            <span id="current-month" class="current-month"></span>
+            <button id="btn-next-month" class="btn">次月</button>
+            <div class="action-buttons">
+                <button id="btn-set-crops" class="btn btn-primary">作物設定</button>
+                <button id="btn-save" class="btn">保存</button>
+                <button id="btn-load" class="btn">読込</button>
+                <button id="btn-export" class="btn btn-success">CSV出力</button>
+            </div>
+        </nav>
+
+        <main id="calendar-container" class="calendar-container">
+            <!-- カレンダーがここに表示されます -->
+        </main>
+    </div>
+
+    <!-- 作物設定モーダル -->
+    <div id="crop-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>作物設定</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="crop-list" class="crop-list"></div>
+                <div class="crop-input">
+                    <input type="text" id="new-crop" placeholder="作物名を入力">
+                    <button id="btn-add-crop" class="btn btn-primary">追加</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 売上入力モーダル -->
+    <div id="sales-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="sales-date-title">売上入力</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="sales-input-list" class="sales-input-list"></div>
+                <button id="btn-save-sales" class="btn btn-primary">保存</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 隠しファイル入力 -->
+    <input type="file" id="file-input" accept=".json" style="display: none;">
+
+    <!-- モジュールスクリプト -->
+    <script src="dataManager.js"></script>
+    <script src="calendar.js"></script>
+    <script src="export.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

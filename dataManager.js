@@ -147,14 +147,14 @@ const DataManager = {
 
     /**
      * 全月から重複なしの作物リストを取得
-     * @returns {Array<string>} 作物名の配列（ソート済み）
+     * @returns {Array<string>} 作物名の配列
      */
     getAllCrops() {
         const cropSet = new Set();
         Object.values(this.data.months).forEach(month => {
             month.crops.forEach(crop => cropSet.add(crop));
         });
-        return Array.from(cropSet).sort();
+        return Array.from(cropSet);
     },
 
     /**
